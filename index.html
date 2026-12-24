@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invitaciones de Boda: un enlace, y cada invitado confirma</title>
+  <meta name="description" content="Crea gratis la invitación digital de tu boda, civil o convivio. Mándala por WhatsApp y recibe quién va, qué va a comer y a qué es alérgico.">
+  <meta name="theme-color" content="#ce0065">
+  <meta property="og:title" content="Invitaciones de Boda">
+  <meta property="og:description" content="Un enlace por familia. Cada persona confirma, elige su platillo y tú solo cuentas los sí.">
+  <meta property="og:locale" content="es_MX">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ce0065' stroke-width='2'%3E%3Ccircle cx='9' cy='14' r='6'/%3E%3Ccircle cx='15' cy='10' r='6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="top">
+    <a class="brand" href="#contenido">Invitaciones de Boda</a>
+    <nav aria-label="Principal">
+      <a class="hide-s" href="#familias">Familias</a>
+      <a href="#planes">Planes</a>
+      <a data-app="/admin/login" href="#">Entrar</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <!-- La portada es el producto: lo que se escribe aparece en la invitación -->
+    <section class="hero" aria-labelledby="titulo">
+      <div class="hero-text">
+        <h1 id="titulo">Tu invitación empieza con dos nombres</h1>
+        <p class="lead">Escríbelos y mira cómo queda. Después mandas un enlace por WhatsApp y cada invitado te dice si va.</p>
+
+        <form class="maker" id="maker">
+          <div class="pair">
+            <label>Tu nombre<input type="text" id="n1" maxlength="14" autocomplete="off" placeholder="Sofía"></label>
+            <label>Su nombre<input type="text" id="n2" maxlength="14" autocomplete="off" placeholder="Mateo"></label>
+          </div>
+          <label>¿Qué celebran?
+            <select id="tipo">
+              <option>Boda</option>
+              <option>Boda civil</option>
+              <option>Comida por el civil</option>
+              <option>Boda religiosa</option>
+              <option>Fiesta de compromiso</option>
+              <option>Aniversario de bodas</option>
+              <option>Convivio</option>
+            </select>
+          </label>
+          <fieldset>
+            <legend>Color</legend>
+            <div class="swatches" id="swatches"></div>
+          </fieldset>
+        </form>
+
+        <a class="btn btn-main" data-app="/registro" href="#">Crear mi invitación gratis</a>
+        <p class="note">Sin tarjeta. Gratis hasta <span data-limit>15</span> personas.</p>
+      </div>
+
+      <div class="invite" role="img" aria-label="Vista previa de la invitación" id="invite">
+        <p class="names" id="names" aria-hidden="true"><span id="p1">Sofía</span><span><i>y</i> <b id="p2">Mateo</b></span></p>
+        <div class="invite-foot" aria-hidden="true">
+          <p>Familia Ramírez, esta invitación es para ustedes.</p>
+          <div>
+            <p class="kind" id="kind">Boda</p>
+            <p class="date" id="date"></p>
+            <span class="invite-btn">Confirmar asistencia</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demostración: responder como familia -->
+    <section class="family" id="familias" aria-labelledby="t-fam">
+      <div class="wrap">
+        <div class="intro">
+          <h2 id="t-fam">Un enlace por familia, una respuesta por persona</h2>
+          <p>Tu hermano abre una sola invitación y contesta por todos: quién va, qué come cada quien y las alergias. Pruébalo y mira cómo cambia el pedido.</p>
+        </div>
+        <div class="demo">
+          <form class="reply" id="reply" aria-label="Ejemplo de respuesta de la familia Ramírez"></form>
+          <div class="order" aria-live="polite">
+            <h3>Pedido para el restaurante</h3>
+            <p class="count"><b id="going"></b> <span id="going-label"></span></p>
+            <table>
+              <caption class="sr">Total por platillo</caption>
+              <tbody id="dishes"></tbody>
+            </table>
+            <h4>Alergias</h4>
+            <ul id="allergies"></ul>
+            <p class="pro-note">Las familias, el menú y este reporte son parte de Pro.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pasos -->
+    <section class="steps" aria-labelledby="t-steps">
+      <div class="wrap steps-grid">
+        <div>
+          <h2 id="t-steps">Lista en una tarde</h2>
+          <ol>
+            <li><h3>Arma la invitación</h3><p>Nombres, fecha, lugar y mapa. Muestra solo las secciones que quieras.</p></li>
+            <li><h3>Mándala por WhatsApp</h3><p>Cada invitación tiene su propio enlace. Tus invitados no crean cuenta ni instalan nada.</p></li>
+            <li><h3>Ve llegar las respuestas</h3><p>El panel cuenta personas: cuántos van, cuántos faltan y cuántos son niños.</p></li>
+          </ol>
+        </div>
+        <figure>
+          <video controls preload="none" poster="assets/demo.jpg" width="1920" height="1080">
+            <source src="assets/demo.mp4" type="video/mp4">
+            <track kind="captions" src="assets/demo.vtt" srclang="es" label="Español" default>
+          </video>
+          <figcaption>El recorrido completo en 23 segundos.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Planes -->
+    <section class="plans" id="planes" aria-labelledby="t-plans">
+      <div class="wrap">
+        <div class="intro">
+          <h2 id="t-plans">Gratis para algo íntimo, Pro para la boda completa</h2>
+          <p>Pro se paga una vez por evento. No hay mensualidades.</p>
+        </div>
+        <table class="compare">
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col"><span class="plan">Gratis</span><span class="price">$0</span><span class="per">sin tarjeta</span></th>
+              <th scope="col" class="pro"><span class="plan">Pro</span><span class="price" data-price>$399</span><span class="per">MXN por evento</span></th>
+            </tr>
+          </thead>
+          <tbody id="compare"></tbody>
+          <tfoot>
+            <tr>
+              <td></td>
+              <td><a class="btn btn-line" data-app="/registro" href="#" aria-label="Empezar gratis">Empezar</a></td>
+              <td class="pro"><a class="btn btn-main" data-app="/registro" href="#" aria-label="Crear mi evento con Pro">Crear con Pro</a></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- Preguntas -->
+    <section class="faq" aria-labelledby="t-faq">
+      <div class="wrap faq-grid">
+        <h2 id="t-faq">Antes de empezar</h2>
+        <div>
+          <details><summary>¿Las <span data-limit>15</span> del plan gratis son invitaciones o personas?</summary><p>Personas. Si alguien lleva acompañante, cuentan los dos.</p></details>
+          <details><summary>¿Qué pasa si después necesito invitar a más?</summary><p>Pasas ese evento a Pro y sigues donde ibas. Los enlaces que ya mandaste y las respuestas se quedan igual.</p></details>
+          <details><summary>¿Puedo pedir mi reembolso?</summary><p>Sí, completo, en los 5 días hábiles después de pagar. La excepción es si tu evento es en 10 días hábiles o menos desde la compra. Los detalles están en los <a href="terminos.html#reembolsos">términos</a>.</p></details>
+          <details><summary>¿Mis invitados tienen que registrarse?</summary><p>No. Abren su enlace, responden y listo. Si se equivocan, pueden cambiar su respuesta hasta la fecha límite que tú pongas.</p></details>
+          <details><summary>¿Sirve si no es una boda grande?</summary><p>Sí. Puede ser solo el civil, una comida con familia y amigos cercanos, el compromiso o un aniversario. Los textos de la invitación cambian según lo que elijas.</p></details>
+          <details><summary>¿Cómo agrego fotos?</summary><p>Con el enlace de cada imagen. No guardamos tus fotos en nuestros servidores.</p></details>
+          <details><summary>¿Qué recibe el restaurante?</summary><p>Un PDF con el total por platillo y lo que pidió cada persona, con sus alergias. No incluye teléfonos ni correos.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="end">
+    <p class="end-names" id="end-names">Sofía y Mateo</p>
+    <p>Ya tienes la portada. Falta la lista.</p>
+    <a class="btn btn-invert" data-app="/registro" href="#">Crear mi invitación gratis</a>
+    <p class="small">Invitaciones de Boda <span class="links"><a href="terminos.html">Términos y condiciones</a> <a href="privacidad.html">Aviso de privacidad</a></span></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

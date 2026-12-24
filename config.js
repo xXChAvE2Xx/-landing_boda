@@ -3,7 +3,11 @@ const APP = 'https://app-invite.chamarlabs.com';
 window.LANDING = {
   // true: página completa. false: solo un aviso de que el servicio no está disponible.
   // Los términos y el aviso de privacidad se ven siempre.
-  disponible: false,
+  disponible: true,
+
+  // false: la página se ve completa, pero en vez de «Crear mi invitación» dice «Próximamente».
+  // Para cerrar de verdad las cuentas nuevas pon también REGISTRATION_OPEN=false en Railway.
+  registro: false,
 
   appUrl: ['localhost', '127.0.0.1', ''].includes(location.hostname) ? 'http://localhost:4200' : APP,
   precioPro: '$399',               // pago único por evento, en MXN, con impuestos

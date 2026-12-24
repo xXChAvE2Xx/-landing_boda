@@ -1,7 +1,17 @@
 // Datos de config.js que comparten la portada y los términos.
 (() => {
-  const { appUrl, precioPro, personasGratis, legal } = window.LANDING;
+  const { appUrl, precioPro, personasGratis, legal, registro } = window.LANDING;
   const all = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
+  // Registro cerrado: los botones para crear cuenta dejan de ser enlaces
+  if (registro === false) {
+    all('[data-app="/registro"]', (a) => {
+      const soon = document.createElement('span');
+      soon.className = 'btn btn-soon';
+      soon.textContent = a.closest('table') ? 'Pronto' : 'Próximamente'; // en la tabla no cabe en celular
+      a.replaceWith(soon);
+    });
+    all('[data-signup-note]', (n) => { n.textContent = 'Todavía no abrimos cuentas nuevas. Mientras, puedes ver cómo funciona.'; });
+  }
   all('[data-app]', (a) => { a.href = appUrl + a.dataset.app; });
   all('[data-price]', (n) => { n.textContent = precioPro; });
   all('[data-limit]', (n) => { n.textContent = personasGratis; });

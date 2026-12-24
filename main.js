@@ -95,7 +95,7 @@ const PLANS = [
     ['Colores', '3 paletas', 'Todas y los tuyos'],
     ['Fotos', 'Portada', 'Portada, historia y galería'],
     ['Línea de tiempo de su historia', false, true],
-    ['Firma «Hecha con Invitaciones de Boda» al pie', 'Aparece', 'Sin firma'],
+    ['Firma «Hecha con Chamar Invitaciones» al pie', 'Aparece', 'Sin firma'],
   ]],
   ['Respuestas', [
     ['Ver quién va y quién no', true, true],

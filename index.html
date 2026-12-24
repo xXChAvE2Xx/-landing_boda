@@ -11,9 +11,20 @@
   <meta property="og:locale" content="es_MX">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ce0065' stroke-width='2'%3E%3Ccircle cx='9' cy='14' r='6'/%3E%3Ccircle cx='15' cy='10' r='6'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script>document.documentElement.classList.toggle('closed', LANDING.disponible === false);</script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <!-- Se ve solo con disponible: false en config.js -->
+  <main class="closed-page">
+    <p class="brand">Invitaciones de Boda</p>
+    <h1>Por ahora el servicio no está disponible</h1>
+    <p class="lead">Estamos preparando los últimos detalles antes de abrirlo a más parejas.</p>
+    <p class="lead">Si recibiste una invitación, tu enlace funciona con normalidad.</p>
+    <p class="links"><a href="terminos.html">Términos y condiciones</a> <a href="privacidad.html">Aviso de privacidad</a></p>
+  </main>
 
   <header class="top">
     <a class="brand" href="#contenido">Invitaciones de Boda</a>
@@ -166,7 +177,6 @@
     <p class="small">Invitaciones de Boda <span class="links"><a href="terminos.html">Términos y condiciones</a> <a href="privacidad.html">Aviso de privacidad</a></span></p>
   </footer>
 
-  <script src="config.js"></script>
   <script src="common.js"></script>
   <script src="main.js"></script>
 </body>

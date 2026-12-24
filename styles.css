@@ -168,3 +168,10 @@ details p { padding: 0 2.5rem 1.3rem 0; max-width: 62ch; }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; } html { scroll-behavior: auto; } }
 .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+
+/* Servicio cerrado: disponible: false en config.js */
+.closed-page { display: none; }
+.closed body:not(.doc) > :not(.closed-page), .closed .doc .top nav { display: none; }
+.closed .closed-page { display: flex; flex-direction: column; justify-content: center; min-height: 100vh; min-height: 100svh; max-width: 46rem; margin: 0 auto; padding: 3rem var(--gutter); }
+.closed-page h1 { margin-top: 1.5rem; }
+.closed-page .links { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }

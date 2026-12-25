@@ -10,8 +10,8 @@ window.LANDING = {
   personasGratis: 15,              // límite del plan gratis (también en src/lib/plan.ts del back)
 
   legal: {
-    responsable: 'Raul Antonio Chavez Aguirre', // tu nombre completo o la razón social
-    domicilio: 'Álvaro Carrillo 1983 San Miguel de Huentitán, 44300 Guadalajara, Jal.', 
+    responsable: 'Chamarlabs', // tu nombre completo o la razón social
+    domicilio: 'Guadalajara, Jal.', 
     correo: 'hola@chamarlabs.com', 
     telefono: '--',
   },

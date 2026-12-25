@@ -147,7 +147,7 @@ const PLANS = [
   ]],
   ['Invitación', [
     ['Fecha, lugar, mapa y cuenta regresiva', true, true],
-    ['Colores', '3 paletas', 'Las 9 y los tuyos'],
+    ['Colores', '3 paletas', 'Las 9 paletas'],
     ['Fotos', 'Portada', 'Portada, historia y galería'],
     ['Línea de tiempo de su historia', false, true],
     ['Firma «Hecha con Chamar Invitaciones» al pie', 'Aparece', 'Sin firma'],

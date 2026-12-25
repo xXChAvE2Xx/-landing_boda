@@ -4,7 +4,8 @@
   const all = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
   // Registro cerrado: los botones para crear cuenta llevan a dejar el correo
   if (registro === false) {
-    all('[data-app="/registro"]', (a) => {
+    all('[data-closed-only]', (n) => { n.hidden = false; });
+    all('[data-app="/registro"]:not([data-keep])', (a) => {
       a.removeAttribute('aria-label');
       a.textContent = a.closest('table') ? 'Avísame' : 'Avísame cuando abran'; // en la tabla no cabe en celular
     });

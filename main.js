@@ -54,48 +54,94 @@ $('maker').addEventListener('input', draw);
 $('maker').addEventListener('submit', (e) => e.preventDefault());
 draw();
 
-// ── Demostración de familia ──
+// ── Demostración: a quién se invita ──
 const DISHES = ['Short rib en mole', 'Salmón a la talla', 'Nuggets con papas'];
-const family = [
-  { name: 'Laura', going: true, dish: 0 },
-  { name: 'Andrés', going: true, dish: 1, allergy: 'mariscos' },
-  { name: 'Paula', child: true, going: true, dish: 2, allergy: 'nuez' },
-  { name: 'Emilio', child: true, going: false, dish: 2 },
+const INVITES = [
+  { label: 'Familia', of: 'la familia Ramírez', pro: true, members: [
+    { name: 'Laura', going: true, dish: 0 },
+    { name: 'Andrés', going: true, dish: 1, allergy: 'mariscos' },
+    { name: 'Paula', child: true, going: true, dish: 2, allergy: 'nuez' },
+    { name: 'Emilio', child: true, going: false, dish: 2 },
+  ] },
+  { label: 'Con acompañante', of: 'Mariana', members: [
+    { name: 'Mariana', going: true },
+    { name: 'Luis', plusOne: true, going: true },
+  ] },
+  { label: 'Una persona', of: 'Don Ernesto', members: [{ name: 'Don Ernesto', going: true }] },
 ];
-family.forEach((m, i) => {
-  const select = el('select', { onchange: (e) => { m.dish = +e.target.value; order(); } },
-    ...DISHES.map((d, k) => el('option', { value: k, textContent: d, selected: k === m.dish })));
-  select.setAttribute('aria-label', `Platillo de ${m.name}`);
+let invite = INVITES[0];
+
+/** El acompañante solo cuenta si va quien lo lleva. */
+const isGoing = (m) => m.going && (!m.plusOne || invite.members[0].going);
+
+function memberFields(m, i) {
+  let extra = [];
+  if (invite.pro) {
+    const select = el('select', { onchange: (e) => { m.dish = +e.target.value; order(); } },
+      ...DISHES.map((d, k) => el('option', { value: k, textContent: d, selected: k === m.dish })));
+    select.setAttribute('aria-label', `Platillo de ${m.name}`);
+    extra = [select];
+  } else if (m.plusOne) {
+    extra = [el('label', { className: 'plus-name' }, 'Nombre de tu acompañante',
+      el('input', { type: 'text', value: m.name, maxLength: 30, autocomplete: 'off', oninput: (e) => { m.name = e.target.value; order(); } }))];
+  }
+  const show = () => extra.forEach((n) => { n.hidden = !m.going; });
+  show();
   const radio = (going, text) => el('label', { className: 'yn' },
-    el('input', { type: 'radio', name: `m${i}`, checked: m.going === going, onchange: () => { m.going = going; select.hidden = !going; order(); } }),
+    el('input', { type: 'radio', name: `m${i}`, checked: m.going === going, onchange: () => { m.going = going; show(); order(); } }),
     el('span', { textContent: text }));
-  select.hidden = !m.going;
-  $('reply').append(el('fieldset', {},
-    el('legend', {}, m.name, ...(m.child ? [el('small', { textContent: 'niño/a' })] : [])),
-    el('div', { className: 'yns' }, radio(true, 'Sí va'), radio(false, 'No va')),
-    select,
-    ...(m.allergy ? [el('p', { className: 'allergy', textContent: `Alergia: ${m.allergy}` })] : [])));
-});
-$('reply').addEventListener('submit', (e) => e.preventDefault());
+  return el('fieldset', { id: m.plusOne ? 'plus-one' : '' },
+    el('legend', {}, m.plusOne ? '¿Vendrás con acompañante?' : m.name, ...(m.child ? [el('small', { textContent: 'niño/a' })] : [])),
+    el('div', { className: 'yns' }, radio(true, m.plusOne ? 'Sí' : 'Sí va'), radio(false, m.plusOne ? 'No' : 'No va')),
+    ...extra,
+    ...(m.allergy ? [el('p', { className: 'allergy', textContent: `Alergia: ${m.allergy}` })] : []));
+}
+
+function choose(next) {
+  invite = next;
+  $('reply').setAttribute('aria-label', `Ejemplo de respuesta de ${invite.of}`);
+  $('reply').replaceChildren(...invite.members.map(memberFields));
+  $('order-title').textContent = invite.pro ? 'Pedido para el restaurante' : 'Así lo ves en tu lista';
+  $('kitchen').hidden = !invite.pro;
+  $('people').hidden = !!invite.pro;
+  $('plan-note').textContent = invite.pro
+    ? 'Las familias, el menú y este reporte son parte de Pro.'
+    : 'Incluido en el plan Gratis.';
+  order();
+}
 
 function order() {
-  const going = family.filter((m) => m.going);
+  const { members } = invite;
+  const going = members.filter(isGoing);
   const kids = going.filter((m) => m.child).length;
   $('going').textContent = going.length;
   $('going-label').textContent = going.length === 1 ? 'persona' : 'personas';
   if (kids) $('going-label').textContent += `, ${kids} ${kids === 1 ? 'es niño o niña' : 'son niños'}`;
-  $('dishes').replaceChildren(...DISHES.map((d, k) =>
-    el('tr', {}, el('th', { scope: 'row', textContent: d }), el('td', { textContent: going.filter((m) => m.dish === k).length }))));
-  const all = going.filter((m) => m.allergy);
-  $('allergies').replaceChildren(...(all.length ? all.map((m) => el('li', {}, el('b', { textContent: m.name }), `: ${m.allergy}`)) : [el('li', { textContent: 'Ninguna' })]));
+  if (invite.pro) {
+    $('dishes').replaceChildren(...DISHES.map((d, k) =>
+      el('tr', {}, el('th', { scope: 'row', textContent: d }), el('td', { textContent: going.filter((m) => m.dish === k).length }))));
+    const all = going.filter((m) => m.allergy);
+    $('allergies').replaceChildren(...(all.length ? all.map((m) => el('li', {}, el('b', { textContent: m.name }), `: ${m.allergy}`)) : [el('li', { textContent: 'Ninguna' })]));
+    return;
+  }
+  if ($('plus-one')) $('plus-one').hidden = !members[0].going;
+  $('replies').replaceChildren(...members.filter((m) => !m.plusOne || isGoing(m)).map((m) =>
+    el('tr', {},
+      el('th', { scope: 'row' }, m.name.trim() || 'Acompañante', ...(m.plusOne ? [el('small', { textContent: `Con ${members[0].name}` })] : [])),
+      el('td', { textContent: m.going ? 'Sí va' : 'No va' }))));
 }
-order();
+
+INVITES.forEach((v, i) => $('who').append(el('label', { className: 'yn' },
+  el('input', { type: 'radio', name: 'who', checked: i === 0, onchange: () => choose(v) }),
+  el('span', {}, v.label, el('small', { textContent: v.pro ? 'Pro' : 'Gratis' })))));
+$('reply').addEventListener('submit', (e) => e.preventDefault());
+choose(invite);
 
 // ── Comparativa de planes: fuente única de lo que incluye cada uno (ver PLANES.md) ──
 const PLANS = [
   ['Invitados', [
     ['Personas por evento', `Hasta ${window.LANDING.personasGratis}`, 'Sin límite'],
-    ['Acompañante (+1)', true, true],
+    ['Invitación individual, con o sin acompañante', true, true],
     ['Una invitación para toda la familia', false, true],
     ['Envío por WhatsApp', true, true],
   ]],

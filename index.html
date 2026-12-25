@@ -7,7 +7,7 @@
   <meta name="description" content="Crea gratis la invitación digital de tu boda, civil o convivio. Mándala por WhatsApp y recibe quién va, qué va a comer y a qué es alérgico.">
   <meta name="theme-color" content="#1a332c">
   <meta property="og:title" content="Chamar Invitaciones">
-  <meta property="og:description" content="Un enlace por familia. Cada persona confirma, elige su platillo y tú solo cuentas los sí.">
+  <meta property="og:description" content="Un enlace para cada invitado o familia. Cada persona confirma, elige su platillo y tú solo cuentas los sí.">
   <meta property="og:locale" content="es_MX">
   <meta name="google-site-verification" content="Y0yJH4RjAE2iumJFhaueuXBIiuz9-Dz-VlIT4Kvj6t4" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
   <header class="top">
     <a class="brand" href="#contenido">Chamar Invitaciones</a>
     <nav aria-label="Principal">
-      <a class="hide-s" href="#familias">Familias</a>
+      <a class="hide-s" href="#invitados">Invitados</a>
       <a href="#planes">Planes</a>
       <a data-app="/admin/login" href="#">Entrar</a>
     </nav>
@@ -87,25 +87,35 @@
       </div>
     </section>
 
-    <!-- Demostración: responder como familia -->
-    <section class="family" id="familias" aria-labelledby="t-fam">
+    <!-- Demostración: responder como familia, con acompañante o una sola persona -->
+    <section class="family" id="invitados" aria-labelledby="t-fam">
       <div class="wrap">
         <div class="intro">
-          <h2 id="t-fam">Un enlace por familia, una respuesta por persona</h2>
-          <p>Tu hermano abre una sola invitación y contesta por todos: quién va, qué come cada quien y las alergias. Pruébalo y mira cómo cambia el pedido.</p>
+          <h2 id="t-fam">Invita a una persona, a una pareja o a toda la familia</h2>
+          <p>Cada invitación lleva su propio enlace. Puede ser para una sola persona, con acompañante, o para una familia donde uno contesta por todos. Pruébalo.</p>
         </div>
+        <fieldset class="who">
+          <legend>¿Para quién es la invitación?</legend>
+          <div class="yns" id="who"></div>
+        </fieldset>
         <div class="demo">
-          <form class="reply" id="reply" aria-label="Ejemplo de respuesta de la familia Ramírez"></form>
+          <form class="reply" id="reply"></form>
           <div class="order" aria-live="polite">
-            <h3>Pedido para el restaurante</h3>
+            <h3 id="order-title"></h3>
             <p class="count"><b id="going"></b> <span id="going-label"></span></p>
-            <table>
-              <caption class="sr">Total por platillo</caption>
-              <tbody id="dishes"></tbody>
+            <div id="kitchen">
+              <table>
+                <caption class="sr">Total por platillo</caption>
+                <tbody id="dishes"></tbody>
+              </table>
+              <h4>Alergias</h4>
+              <ul id="allergies"></ul>
+            </div>
+            <table id="people">
+              <caption class="sr">Respuesta de cada persona</caption>
+              <tbody id="replies"></tbody>
             </table>
-            <h4>Alergias</h4>
-            <ul id="allergies"></ul>
-            <p class="pro-note">Las familias, el menú y este reporte son parte de Pro.</p>
+            <p class="pro-note" id="plan-note"></p>
           </div>
         </div>
       </div>

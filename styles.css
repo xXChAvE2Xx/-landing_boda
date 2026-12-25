@@ -50,7 +50,7 @@ input, select, button { font: inherit; color: inherit; }
 .maker { margin: 1.75rem 0; display: grid; gap: 1.1rem; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
 .maker label, .maker legend { font-weight: 500; font-size: .95rem; }
-.maker input[type=text], .maker select, .reply select { display: block; width: 100%; min-height: 50px; margin-top: .35rem; padding: .5rem .9rem; border: 1px solid var(--muted); border-radius: 8px; background: var(--bg); font-size: 1.0625rem; font-weight: 400; }
+.maker input[type=text], .maker select, .reply select, .reply input[type=text] { display: block; width: 100%; min-height: 50px; margin-top: .35rem; padding: .5rem .9rem; border: 1px solid var(--muted); border-radius: 8px; background: var(--bg); font-size: 1.0625rem; font-weight: 400; }
 .maker ::placeholder { color: var(--muted); opacity: 1; }
 fieldset { border: 0; min-width: 0; }
 .palettes { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; align-items: center; margin-top: .35rem; }
@@ -80,6 +80,12 @@ fieldset { border: 0; min-width: 0; }
 
 /* Familia */
 .family { background: var(--surface); padding-block: clamp(4rem, 9vw, 7rem); transition: background .35s; }
+.who { margin-bottom: 1.75rem; }
+.who legend { font-weight: 600; margin-bottom: .6rem; }
+.who .yns { flex-wrap: wrap; }
+.who .yn span { background: var(--bg); min-height: 48px; }
+.who small { margin-left: .6rem; font-size: .85rem; font-weight: 400; color: var(--muted); }
+.who :checked + span small { color: inherit; }
 .demo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
 .reply { background: var(--ink); color: #fff; padding: clamp(1.1rem, 3vw, 2rem); border-radius: 4px; display: grid; gap: .75rem; transition: background .35s; }
 .reply fieldset { background: var(--bg); color: var(--text); border-radius: 4px; padding: 1rem 1.25rem; display: grid; grid-template-columns: 1fr auto; gap: .3rem 1rem; align-items: center; }
@@ -92,7 +98,8 @@ fieldset { border: 0; min-width: 0; }
 .yn :checked + span { background: var(--fill); border-color: var(--fill); color: var(--on-fill); }
 .yn :focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
 .reply select { grid-column: 1 / -1; }
-.reply select[hidden] { display: none; }
+.plus-name { grid-column: 1 / -1; font-weight: 500; font-size: .95rem; }
+.reply [hidden], .order [hidden] { display: none; }
 .allergy { grid-column: 1 / -1; font-size: .98rem; color: var(--muted); }
 .order { padding-top: .5rem; }
 .count { font-size: 1.15rem; margin: .5rem 0 1rem; }
@@ -101,6 +108,9 @@ fieldset { border: 0; min-width: 0; }
 .order th, .order td { padding: .7rem 0; border-top: 1px solid color-mix(in srgb, var(--text) 25%, transparent); text-align: left; font-weight: 400; }
 .order td { text-align: right; font-weight: 600; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
 .order ul { list-style: none; }
+#people td { font-size: 1.05rem; white-space: nowrap; }
+#people th { overflow-wrap: anywhere; }
+#people small { display: block; font-size: .9rem; color: var(--muted); }
 .pro-note { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--text) 25%, transparent); }
 
 /* Pasos */

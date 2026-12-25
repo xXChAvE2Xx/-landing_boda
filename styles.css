@@ -5,8 +5,8 @@
 
 /* main.js cambia estos valores al elegir una paleta */
 :root {
-  --primary: #ce0065; --hover: #9d004d; --ink: #ce0065; --soft: #fff; --accent: #6b1fb3;
-  --surface: #ffe1ee; --bg: #fff; --text: #510029; --muted: #88556f; --line: #dcccd4;
+  --fill: #2f5d50; --on-fill: #fff; --hover: #274e43; --primary: #2f5d50; --ink: #1a332c; --soft: #93aba4; --accent: #8a3b5c;
+  --surface: #dfe9e2; --bg: #fbfcfa; --text: #142621; --muted: #5d6864; --line: #cdd1cf;
   --display: 'Yeseva One', Georgia, serif;
   --gutter: clamp(1.25rem, 5vw, 4rem);
 }
@@ -29,7 +29,7 @@ input, select, button { font: inherit; color: inherit; }
 .intro p, .lead { font-size: 1.2rem; margin-top: 1rem; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: .7rem 1.6rem; border-radius: 8px; border: 1px solid transparent; font-weight: 600; text-decoration: none; text-align: center; line-height: 1.2; }
-.btn-main { background: var(--primary); color: #fff; }
+.btn-main { background: var(--fill); color: var(--on-fill); }
 .btn-main:hover { background: var(--hover); }
 .btn-line { border-color: var(--primary); color: var(--primary); }
 .btn-line:hover { background: var(--surface); }
@@ -56,9 +56,15 @@ input, select, button { font: inherit; color: inherit; }
 .maker input[type=text], .maker select, .reply select { display: block; width: 100%; min-height: 50px; margin-top: .35rem; padding: .5rem .9rem; border: 1px solid var(--muted); border-radius: 8px; background: var(--bg); font-size: 1.0625rem; font-weight: 400; }
 .maker ::placeholder { color: var(--muted); opacity: 1; }
 fieldset { border: 0; min-width: 0; }
-.swatches { display: flex; gap: .4rem; margin-top: .35rem; }
+.palettes { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; align-items: center; margin-top: .35rem; }
+.palettes p { color: var(--muted); font-size: .95rem; }
+.pro-tag { display: inline-block; margin-left: .35rem; padding: .05rem .55rem; border-radius: 99px; background: var(--fill); color: var(--on-fill); font-size: .85rem; font-weight: 600; }
+.pro-tag[hidden] { display: none; }
+.swatches { display: flex; flex-wrap: wrap; gap: 0; }
 .swatches label { position: relative; width: 48px; height: 48px; display: grid; place-items: center; cursor: pointer; }
 .swatches input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+@media (max-width: 480px) { .swatches label { width: 44px; } }
+@media (max-width: 385px) { .swatches { max-width: 132px; } }
 .dot { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); }
 .swatches :checked + .dot { outline: 3px solid var(--text); outline-offset: 3px; }
 .swatches :focus-visible + .dot { outline: 3px solid var(--accent); outline-offset: 3px; }
@@ -86,7 +92,7 @@ fieldset { border: 0; min-width: 0; }
 .yn { position: relative; cursor: pointer; }
 .yn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .yn span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--muted); border-radius: 8px; font-weight: 500; }
-.yn :checked + span { background: var(--primary); border-color: var(--primary); color: #fff; }
+.yn :checked + span { background: var(--fill); border-color: var(--fill); color: var(--on-fill); }
 .yn :focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
 .reply select { grid-column: 1 / -1; }
 .reply select[hidden] { display: none; }

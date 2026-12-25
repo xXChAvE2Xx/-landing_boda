@@ -5,24 +5,33 @@ const el = (tag, props = {}, ...kids) => {
   return n;
 };
 
-// ── Paletas: las mismas de la app, con sus tonos ya calculados para leerse bien ──
+// Las mismas paletas de la app (theme.service.ts), con sus tonos ya calculados.
+// «pro» debe coincidir con FREE_PALETTES del back (lib/plan.ts).
 const PALETTES = {
-  'Rosa mexicano':  { primary: '#ce0065', hover: '#9d004d', ink: '#ce0065', soft: '#ffffff', accent: '#6b1fb3', surface: '#ffe1ee', bg: '#ffffff', text: '#510029', muted: '#88556f', line: '#dcccd4' },
-  'Azul cobalto':   { primary: '#1238e8', hover: '#0e2bb0', ink: '#1238e8', soft: '#d9dffb', accent: '#bf3f00', surface: '#ffe9d6', bg: '#ffffff', text: '#081760', muted: '#5a6492', line: '#ced1df' },
-  'Violeta fiesta': { primary: '#7a14f0', hover: '#5d0fb6', ink: '#7a14f0', soft: '#f4ecfe', accent: '#d6006c', surface: '#fff0b3', bg: '#ffffff', text: '#320863', muted: '#7a5e9a', line: '#d6cee0' },
-  'Eucalipto':      { primary: '#2f5d50', hover: '#274e43', ink: '#1a332c', soft: '#93aba4', accent: '#8a3b5c', surface: '#dfe9e2', bg: '#fbfcfa', text: '#142621', muted: '#5d6864', line: '#cdd1cf' },
-  'Talavera':       { primary: '#1f4e9e', hover: '#1a4285', ink: '#112b57', soft: '#93aad0', accent: '#a84300', surface: '#dfe9f7', bg: '#fbfdff', text: '#0d2041', muted: '#586479', line: '#cbd1d9' },
+  'Eucalipto':     { fill: '#2f5d50', 'on-fill': '#ffffff', hover: '#274e43', primary: '#2f5d50', ink: '#1a332c', soft: '#93aba4', accent: '#8a3b5c', surface: '#dfe9e2', bg: '#fbfcfa', text: '#142621', muted: '#5d6864', line: '#cdd1cf' },
+  'Rosa mexicano': { fill: '#e0006e', 'on-fill': '#ffffff', hover: '#bc005c', primary: '#ce0065', ink: '#ce0065', soft: '#ffffff', accent: '#6b1fb3', surface: '#ffe1ee', bg: '#ffffff', text: '#510029', muted: '#88556f', line: '#dcccd4' },
+  'Azul cobalto':  { fill: '#1238e8', 'on-fill': '#ffffff', hover: '#0f2fc3', primary: '#1238e8', ink: '#1238e8', soft: '#d9dffb', accent: '#bf3f00', surface: '#ffe9d6', bg: '#ffffff', text: '#081760', muted: '#5a6492', line: '#ced1df' },
+  'Jacaranda':     { pro: true, fill: '#5a4a9c', 'on-fill': '#ffffff', hover: '#4c3e83', primary: '#5a4a9c', ink: '#322956', soft: '#b0a8cf', accent: '#2e6b4f', surface: '#e8e5f4', bg: '#fcfbfe', text: '#261f41', muted: '#686379', line: '#d1cfd8' },
+  'Bugambilia':    { pro: true, fill: '#a61e5b', 'on-fill': '#ffffff', hover: '#8b194c', primary: '#a61e5b', ink: '#5b1132', soft: '#d89cb7', accent: '#1f5a5e', surface: '#fbe3ec', bg: '#fffbfc', text: '#440d26', muted: '#805c6c', line: '#dacbd1' },
+  'Talavera':      { pro: true, fill: '#1f4e9e', 'on-fill': '#ffffff', hover: '#1a4285', primary: '#1f4e9e', ink: '#112b57', soft: '#93aad0', accent: '#a84300', surface: '#dfe9f7', bg: '#fbfdff', text: '#0d2041', muted: '#586479', line: '#cbd1d9' },
+  'Violeta fiesta': { pro: true, fill: '#7a14f0', 'on-fill': '#ffffff', hover: '#6611ca', primary: '#7a14f0', ink: '#7a14f0', soft: '#f4ecfe', accent: '#d6006c', surface: '#fff0b3', bg: '#ffffff', text: '#320863', muted: '#7a5e9a', line: '#d6cee0' },
+  'Grafito':       { pro: true, fill: '#2b2e33', 'on-fill': '#ffffff', hover: '#24272b', primary: '#2b2e33', ink: '#18191c', soft: '#919295', accent: '#8f2d2d', surface: '#ecedee', bg: '#ffffff', text: '#121315', muted: '#656667', line: '#d0d0d0' },
+  'Dorado clásico': { pro: true, fill: '#c9a84c', 'on-fill': '#3b3017', hover: '#d2b669', primary: '#79652e', ink: '#43371a', soft: '#cfb261', accent: '#856513', surface: '#f5edd8', bg: '#fdfaf6', text: '#322914', muted: '#6f695b', line: '#d4d0c9' },
 };
 function paint(name) {
-  for (const [k, v] of Object.entries(PALETTES[name])) document.documentElement.style.setProperty('--' + k, v);
-  document.querySelector('meta[name="theme-color"]').content = PALETTES[name].ink;
+  const { pro, ...tones } = PALETTES[name];
+  for (const [k, v] of Object.entries(tones)) document.documentElement.style.setProperty('--' + k, v);
+  document.querySelector('meta[name="theme-color"]').content = tones.ink;
+  $('color-name').textContent = name;
+  $('color-pro').hidden = !pro;
 }
 Object.entries(PALETTES).forEach(([name, p], i) => {
   const input = el('input', { type: 'radio', name: 'color', checked: i === 0, onchange: () => paint(name) });
   const dot = el('span', { className: 'dot' });
-  dot.style.background = `linear-gradient(135deg, ${p.ink} 50%, ${p.surface} 50%)`;
-  $('swatches').append(el('label', { title: name }, input, dot, el('span', { className: 'sr', textContent: name })));
+  dot.style.background = `linear-gradient(135deg, ${p.fill} 50%, ${p.accent} 50% 68%, ${p.surface} 68%)`;
+  $(p.pro ? 'swatches-pro' : 'swatches').append(el('label', { title: name }, input, dot, el('span', { className: 'sr', textContent: p.pro ? `${name}, con Pro` : name })));
 });
+paint(Object.keys(PALETTES)[0]);
 
 // ── Invitación en vivo ──
 const day = new Date();
@@ -92,7 +101,7 @@ const PLANS = [
   ]],
   ['Invitación', [
     ['Fecha, lugar, mapa y cuenta regresiva', true, true],
-    ['Colores', '3 paletas', 'Todas y los tuyos'],
+    ['Colores', '3 paletas', 'Las 9 y los tuyos'],
     ['Fotos', 'Portada', 'Portada, historia y galería'],
     ['Línea de tiempo de su historia', false, true],
     ['Firma «Hecha con Chamar Invitaciones» al pie', 'Aparece', 'Sin firma'],

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chamar Invitaciones: un enlace, y cada invitado confirma</title>
   <meta name="description" content="Crea gratis la invitación digital de tu boda, civil o convivio. Mándala por WhatsApp y recibe quién va, qué va a comer y a qué es alérgico.">
-  <meta name="theme-color" content="#ce0065">
+  <meta name="theme-color" content="#1a332c">
   <meta property="og:title" content="Chamar Invitaciones">
   <meta property="og:description" content="Un enlace por familia. Cada persona confirma, elige su platillo y tú solo cuentas los sí.">
   <meta property="og:locale" content="es_MX">
@@ -62,8 +62,11 @@
             </select>
           </label>
           <fieldset>
-            <legend>Color</legend>
-            <div class="swatches" id="swatches"></div>
+            <legend>Color: <span id="color-name">Eucalipto</span> <span class="pro-tag" id="color-pro" hidden>Pro</span></legend>
+            <div class="palettes">
+              <p>Gratis</p><div class="swatches" id="swatches"></div>
+              <p>Con Pro</p><div class="swatches" id="swatches-pro"></div>
+            </div>
           </fieldset>
         </form>
 

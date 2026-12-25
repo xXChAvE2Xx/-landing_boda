@@ -2,15 +2,13 @@
 (() => {
   const { appUrl, precioPro, personasGratis, legal, registro } = window.LANDING;
   const all = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
-  // Registro cerrado: los botones para crear cuenta dejan de ser enlaces
+  // Registro cerrado: los botones para crear cuenta llevan a dejar el correo
   if (registro === false) {
     all('[data-app="/registro"]', (a) => {
-      const soon = document.createElement('span');
-      soon.className = 'btn btn-soon';
-      soon.textContent = a.closest('table') ? 'Pronto' : 'Próximamente'; // en la tabla no cabe en celular
-      a.replaceWith(soon);
+      a.removeAttribute('aria-label');
+      a.textContent = a.closest('table') ? 'Avísame' : 'Avísame cuando abran'; // en la tabla no cabe en celular
     });
-    all('[data-signup-note]', (n) => { n.textContent = 'Todavía no abrimos cuentas nuevas. Mientras, puedes ver cómo funciona.'; });
+    all('[data-signup-note]', (n) => { n.textContent = 'Todavía no abrimos cuentas nuevas. Déjanos tu correo y te avisamos.'; });
   }
   all('[data-app]', (a) => { a.href = appUrl + a.dataset.app; });
   all('[data-price]', (n) => { n.textContent = precioPro; });
